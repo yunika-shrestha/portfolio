@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yunika Shrestha — Frontend UI Engineer</title>
+    <meta name="description" content="Frontend engineer turning Figma designs into fast, responsive and beautifully animated websites.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Mrs+Saint+Delafield&family=Playfair+Display:ital,wght@1,400;1,500;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/main.css">
+</head>
+<body>
+
+    <!-- Hero -->
+    <header class="hero" id="top">
+        <nav class="nav">
+            <a class="logo" href="#top">YS.</a>
+            <ul class="links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#work">My work</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="stage">
+            <h1 class="headline" aria-label="Portfolio of Yunika Shrestha">Portfolio</h1>
+            <figure class="photo">
+                <img src="assets/me.webp" alt="Portrait of Yunika Shrestha" width="892" height="1133">
+            </figure>
+            <p class="name first">Yunika</p>
+            <p class="name last">Shrestha</p>
+            <p class="role">Frontend<br>UI<br><strong>Engineer</strong></p>
+            <div class="tagline">
+                <p>Turning Figma designs into fast, responsive and beautifully animated websites.</p>
+                <span>Kathmandu, Nepal</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- About -->
+        <section class="about" id="about">
+            <div class="container">
+                <h2 class="title">About me</h2>
+                <p class="lead">Hi! I'm Yunika, a frontend engineer with 2.5+ years of building and maintaining production websites for colleges and businesses.</p>
+                <p class="text">I take designs from Figma to responsive, accessible code with HTML, SCSS, JavaScript and Laravel Livewire, then add polished GSAP motion. I'm growing into React and component-based apps, backed by an MSc in Data Analytics.</p>
+                <ul class="stats">
+                    <li class="stat"><strong>2.5+</strong><span>Years shipping</span></li>
+                    <li class="stat"><strong>4+</strong><span>Live college sites</span></li>
+                    <li class="stat"><strong>MSc</strong><span>Data Analytics</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section class="skills" id="skills">
+            <div class="container">
+                <h2 class="title">I build</h2>
+                <div class="columns">
+                    <div class="group">
+                        <h3 class="heading">Frontend</h3>
+                        <ul class="list">
+                            <li>HTML5 · CSS3 · SCSS</li>
+                            <li>JavaScript (ES6+)</li>
+                            <li>React.js</li>
+                            <li>Laravel Livewire</li>
+                            <li>Tailwind · Bootstrap</li>
+                            <li>Responsive &amp; cross-browser</li>
+                        </ul>
+                    </div>
+                    <div class="group">
+                        <h3 class="heading">Motion &amp; Design</h3>
+                        <ul class="list">
+                            <li>GSAP · ScrollTrigger</li>
+                            <li>Swiper.js · Lenis</li>
+                            <li>Micro-interactions</li>
+                            <li>Figma</li>
+                            <li>UI/UX layouts</li>
+                            <li>Design-to-code</li>
+                        </ul>
+                    </div>
+                    <div class="group">
+                        <h3 class="heading">Backend &amp; Data</h3>
+                        <ul class="list">
+                            <li>Laravel · Blade</li>
+                            <li>Django</li>
+                            <li>PostgreSQL · MySQL</li>
+                            <li>REST APIs</li>
+                            <li>Vite</li>
+                            <li>Git · GitHub</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Work -->
+        <section class="work" id="work">
+            <div class="container">
+                <div class="header">
+                    <h2 class="title">My work</h2>
+                    <p class="subtitle">selected live sites &amp; projects</p>
+                </div>
+
+                <div class="grid">
+                    <article class="project">
+                        <div class="media burgundy">
+                            <img src="assets/islington.png" alt="Islington College website homepage" loading="lazy">
+                        </div>
+                        <h3 class="name">Islington College website</h3>
+                        <p class="desc">Laravel · Livewire · SCSS · GSAP — scroll-driven stacking cards, animated banners and tabbed content.</p>
+                    </article>
+
+                    <article class="project">
+                        <div class="media ink">
+                            <img src="assets/fishtail.png" alt="Fishtail Mountain College website homepage" loading="lazy">
+                        </div>
+                        <h3 class="name">Fishtail Mountain College</h3>
+                        <p class="desc">Responsive, mobile-first college site built from Figma with reusable Blade components.</p>
+                    </article>
+
+                    <article class="project">
+                        <div class="media rose">
+                            <img src="assets/gteams.png" alt="GTeams website homepage" loading="lazy">
+                        </div>
+                        <h3 class="name">GTeams</h3>
+                        <p class="desc">Business website with Swiper.js carousels, smooth Lenis scrolling and custom navigation.</p>
+                    </article>
+
+                    <article class="project">
+                        <div class="media sand">
+                            <img src="assets/skill.png" alt="ING College Skill Academy website homepage" loading="lazy">
+                        </div>
+                        <h3 class="name">ING College Skill Academy</h3>
+                        <p class="desc">Course site with lead-capture popup forms, Livewire events and conversion tracking.</p>
+                    </article>
+
+                    <article class="project">
+                        <div class="media burgundy">
+                            <span class="label">GymSafe</span>
+                        </div>
+                        <h3 class="name">GymSafe — injury risk prediction</h3>
+                        <p class="desc">Django · JavaScript · ML — workout logging and results views that make model output readable. <a href="https://github.com/yunika-shrestha/GymSafe" target="_blank" rel="noopener">GitHub ↗</a></p>
+                    </article>
+
+                    <article class="project">
+                        <div class="media ink">
+                            <span class="label">Recipe<br>Manager</span>
+                        </div>
+                        <h3 class="name">Recipe Generator &amp; Manager</h3>
+                        <p class="desc">Full-stack app with search, filtering and CRUD on a relational database. <a href="https://github.com/yunika-shrestha/fyp-" target="_blank" rel="noopener">GitHub ↗</a></p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience -->
+        <section class="experience" id="experience">
+            <div class="container">
+                <h2 class="title">Experience</h2>
+                <div class="list">
+                    <article class="job">
+                        <div class="when">
+                            <time>Mar 2024 – Now</time>
+                            <span>Kathmandu</span>
+                        </div>
+                        <div class="role">
+                            <h3>Frontend Developer / Software Engineer</h3>
+                            <p class="company">INGTech / Islington College</p>
+                            <p>Build and maintain production sites for Islington College, Fishtail Mountain College, GTeams and ING College Skill Academy. Turn Figma layouts into responsive pages with SCSS, JavaScript and Livewire, craft GSAP scroll effects and micro-interactions, and keep multiple sites consistent with shared Blade components and styles.</p>
+                        </div>
+                    </article>
+                    <article class="job">
+                        <div class="when">
+                            <time>Nov 2022 – Feb 2023</time>
+                            <span>Kathmandu</span>
+                        </div>
+                        <div class="role">
+                            <h3>Full Stack Developer Intern</h3>
+                            <p class="company">Exolutus</p>
+                            <p>Built a web application with form handling, validation and database integration using ASP.NET, C# and SQL Server, and took part in team planning.</p>
+                        </div>
+                    </article>
+                    <article class="job">
+                        <div class="when">
+                            <time>2021 – 2023</time>
+                            <span>Kathmandu</span>
+                        </div>
+                        <div class="role">
+                            <h3>Resource Facilitator &amp; Data Entry Operator</h3>
+                            <p class="company">Solutions Consultant</p>
+                            <p>Managed survey data and spreadsheets, coordinated project schedules and met every deadline.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education -->
+        <section class="education" id="education">
+            <div class="container">
+                <h2 class="title">Education</h2>
+                <div class="grid">
+                    <article class="degree dark">
+                        <span class="years">2024 – 2026</span>
+                        <h3 class="name">MSc IT in Data Analytics</h3>
+                        <p class="school">Islington College · London Metropolitan University</p>
+                        <p class="note">Dissertation: GymSafe, a Django app predicting gym injury risk with machine learning.</p>
+                    </article>
+                    <article class="degree">
+                        <span class="years">2021 – 2023</span>
+                        <h3 class="name">BSc (Hons) Computing</h3>
+                        <p class="school">Islington College · London Metropolitan University</p>
+                        <p class="note">Final year project: Recipe Generator and Management System.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Contact -->
+    <footer class="contact" id="contact">
+        <div class="container">
+            <div class="top">
+                <div class="heading">
+                    <p class="script">let's build something</p>
+                    <h2 class="title">Contacts</h2>
+                </div>
+                <ul class="links">
+                    <li><a href="mailto:yzunika@gmail.com">yzunika@gmail.com <img src="assets/icons/mail.svg" alt="" width="34" height="34"></a></li>
+                    <li><a href="tel:+9779860059267">+977 986 005 9267 <img src="assets/icons/phone.svg" alt="" width="34" height="34"></a></li>
+                    <li><a href="https://github.com/yunika-shrestha" target="_blank" rel="noopener">github.com/yunika-shrestha <img src="assets/icons/github.svg" alt="" width="34" height="34"></a></li>
+                </ul>
+            </div>
+            <div class="footer">
+                <span>Yunika Shrestha</span>
+                <span>Frontend Engineer · Kathmandu</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

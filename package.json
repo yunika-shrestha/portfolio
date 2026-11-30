@@ -1,0 +1,11 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "scripts": {
+    "build": "sass assets/main.scss assets/main.css --no-source-map --style=compressed",
+    "watch": "sass --watch assets/main.scss assets/main.css"
+  },
+  "devDependencies": {
+    "sass": "^1.80.0"
+  }
+}

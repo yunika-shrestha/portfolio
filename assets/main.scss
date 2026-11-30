@@ -1,0 +1,863 @@
+@use "sass:math";
+
+$burgundy: #5b0f18;
+$burgundy-deep: #3e0910;
+$ink: #2a0a0e;
+$cream: #f3eadf;
+$sand: #e9dccb;
+$sand-light: #e2d2bf;
+$rose: #c9a99a;
+$photo-bg: #d9ccc4;
+$text: #3e2a2c;
+$text-muted: #4a3537;
+
+$font-display: "Anton", "Impact", sans-serif;
+$font-body:
+  "Inter",
+  system-ui,
+  -apple-system,
+  sans-serif;
+$font-serif: "Playfair Display", Georgia, serif;
+$font-script: "Mrs Saint Delafield", cursive;
+
+$container: 1200px;
+$gutter: 56px;
+
+$bp-tablet: 960px;
+$bp-mobile: 640px;
+
+@mixin tablet {
+  @media (max-width: $bp-tablet) {
+    @content;
+  }
+}
+
+@mixin mobile {
+  @media (max-width: $bp-mobile) {
+    @content;
+  }
+}
+
+// Hero is drawn on a 1200px-wide stage; scale every px value with it.
+@function stage($px) {
+  @return math.div($px, 12) * 1cqi;
+}
+
+// Fluid display sizes: full size on desktop, shrink on small screens.
+@function fluid($min, $max) {
+  @return clamp(#{$min}, #{math.div($max, 12px) * 1vw}, #{$max});
+}
+
+@mixin eyebrow($size: 13px, $spacing: 0.18em) {
+  font-family: $font-body;
+  font-size: $size;
+  letter-spacing: $spacing;
+  text-transform: uppercase;
+}
+
+@mixin display($size, $line-height: 0.9) {
+  font-family: $font-display;
+  font-weight: 400;
+  font-size: $size;
+  line-height: $line-height;
+  text-transform: uppercase;
+}
+
+// ==========================================================
+// Base
+// ==========================================================
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: $cream;
+  color: $text;
+  font-family: $font-body;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+figure {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.container {
+  max-width: $container;
+  margin: 0 auto;
+  padding: 0 $gutter;
+
+  @include mobile {
+    padding: 0 20px;
+  }
+}
+
+// ==========================================================
+// Hero
+// ==========================================================
+.hero {
+  background: $cream;
+  overflow: hidden;
+
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: $container;
+    margin: 0 auto;
+    padding: 28px $gutter;
+    color: $burgundy;
+    font-weight: 600;
+    @include eyebrow(13px, 0.18em);
+
+    @include mobile {
+      padding: 20px;
+      font-size: 11px;
+    }
+
+    a {
+      position: relative;
+      text-decoration: none;
+
+      &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -4px;
+        height: 1.5px;
+        background: currentColor;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s ease;
+      }
+
+      &:hover::after,
+      &:focus-visible::after {
+        transform: scaleX(1);
+      }
+    }
+
+    .links {
+      display: flex;
+      gap: 44px;
+
+      @include tablet {
+        gap: 24px;
+      }
+      @include mobile {
+        gap: 14px;
+      }
+    }
+  }
+
+  .stage {
+    container-type: inline-size;
+    position: relative;
+    max-width: $container;
+    margin: 0 auto;
+    aspect-ratio: 1200 / 728;
+
+    // Small screens: un-stack the collage into a readable column
+    @include mobile {
+      aspect-ratio: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 20px 48px;
+    }
+
+    .headline {
+      position: absolute;
+      top: stage(-2);
+      left: 0;
+      width: 100%;
+      color: $burgundy;
+      letter-spacing: -0.01em;
+      text-align: center;
+      @include display(stage(262), 1);
+
+      @include mobile {
+        position: static;
+        font-size: 25cqi;
+      }
+    }
+
+    .photo {
+      position: absolute;
+      top: stage(118);
+      left: stage(380);
+      width: stage(440);
+      height: stage(560);
+      overflow: hidden;
+      background: $photo-bg;
+      border: stage(6) solid $cream;
+      border-radius: stage(220) stage(220) 0 0;
+      box-shadow: 0 30px 60px rgba(62, 9, 16, 0.25);
+
+      @include mobile {
+        position: static;
+        width: 72cqi;
+        height: auto;
+        aspect-ratio: 440 / 560;
+        margin-top: -9cqi;
+        border-width: 4px;
+        border-radius: 36cqi 36cqi 0 0;
+      }
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.8s ease;
+      }
+
+ 
+    }
+
+    .name {
+      position: absolute;
+      z-index: 1;
+      color: $ink;
+      font-family: $font-serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: stage(96);
+      line-height: 1;
+      white-space: nowrap;
+
+      @include mobile {
+        position: static;
+        font-size: 15cqi;
+      }
+
+      &.first {
+        top: stage(288);
+        left: stage(70);
+
+        @include mobile {
+          align-self: flex-start;
+          margin-top: -10cqi;
+        }
+      }
+
+      &.last {
+        top: stage(398);
+        left: stage(770);
+
+        @include mobile {
+          align-self: flex-end;
+        }
+      }
+    }
+
+    .role {
+      position: absolute;
+      top: stage(532);
+      left: stage(56);
+      color: $burgundy;
+      font-weight: 500;
+      font-size: stage(40);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+
+      @include mobile {
+        position: static;
+        align-self: flex-start;
+        margin-top: 28px;
+        font-size: 28px;
+      }
+
+      strong {
+        font-weight: 700;
+      }
+    }
+
+    .tagline {
+      position: absolute;
+      top: stage(560);
+      left: stage(844);
+      width: stage(300);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: stage(14);
+      text-align: right;
+
+      @include mobile {
+        position: static;
+        width: 100%;
+        margin-top: 20px;
+        align-items: flex-start;
+        gap: 10px;
+        text-align: left;
+      }
+
+      p {
+        color: $text;
+        font-size: stage(15);
+        line-height: 1.55;
+
+        @include mobile {
+          font-size: 15px;
+        }
+      }
+
+      span {
+        color: $burgundy;
+        font-weight: 600;
+        @include eyebrow(stage(12), 0.2em);
+
+        @include mobile {
+          font-size: 12px;
+        }
+      }
+    }
+  }
+}
+
+// ==========================================================
+// About
+// ==========================================================
+.about {
+  padding: 90px 0;
+  background: $burgundy;
+  color: $cream;
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+
+    .title {
+      letter-spacing: 0.01em;
+      @include display(fluid(56px, 88px), 0.95);
+    }
+
+    .lead,
+    .text {
+      font-size: 18px;
+      line-height: 1.65;
+
+      @include mobile {
+        font-size: 16px;
+      }
+    }
+
+    .text {
+      color: rgba($cream, 0.88);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 14px;
+
+      @include mobile {
+        grid-template-columns: 1fr;
+      }
+
+      .stat {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 20px 22px;
+        border: 1px solid rgba($cream, 0.35);
+        border-radius: 18px;
+        transition: background-color 0.3s ease;
+
+        strong {
+          @include display(44px, 1);
+          text-transform: none;
+        }
+
+        span {
+          @include eyebrow(13px, 0.08em);
+        }
+
+        &:hover {
+          background: rgba($cream, 0.06);
+        }
+      }
+    }
+  }
+}
+
+// ==========================================================
+// Skills ("I build")
+// ==========================================================
+.skills {
+  padding: 100px 0 90px;
+  background: linear-gradient(to bottom, $cream, $sand);
+
+  .container {
+    .title {
+      margin-bottom: 56px;
+      color: $burgundy;
+      text-align: center;
+      @include display(fluid(72px, 120px));
+    }
+
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+
+      @include tablet {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        margin: 0 auto;
+      }
+
+      .group {
+        .heading {
+          padding: 12px 20px;
+          background: $burgundy;
+          border-radius: 999px;
+          color: $cream;
+          font-weight: 700;
+          text-align: center;
+          @include eyebrow(14px, 0.16em);
+        }
+
+        .list {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 10px;
+          margin-left: 28px;
+          padding: 18px 0 4px 24px;
+          border-left: 2px solid $burgundy;
+
+          li {
+            padding: 7px 16px;
+            border: 1.5px solid $burgundy;
+            border-radius: 999px;
+            color: $burgundy;
+            font-weight: 600;
+            font-size: 14px;
+            transition:
+              background-color 0.25s ease,
+              color 0.25s ease;
+          }
+        }
+      }
+    }
+  }
+}
+
+// ==========================================================
+// Work
+// ==========================================================
+.work {
+  padding: 90px 0;
+  background: $cream;
+
+  .container {
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 40px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid $burgundy;
+
+      @include mobile {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .title {
+        color: $burgundy;
+        @include display(fluid(60px, 96px));
+      }
+
+      .subtitle {
+        color: $text;
+        font-family: $font-serif;
+        font-style: italic;
+        font-size: 22px;
+      }
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px 28px;
+
+      @include tablet {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      @include mobile {
+        grid-template-columns: 1fr;
+      }
+
+      .project {
+        padding: 10px;
+        border-radius: 8px;
+        transition: background-color 0.2s linear;
+
+        &:hover {
+          background-color: $burgundy;
+        }
+
+        .media {
+          position: relative;
+          display: flex;
+          align-items: flex-end;
+          height: 210px;
+          margin-bottom: 16px;
+          padding: 20px;
+          overflow: hidden;
+          border-radius: 14px;
+          color: $cream;
+
+          img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            transition: transform 0.6s ease;
+          }
+
+          .label {
+            @include display(34px, 1);
+          }
+
+          &.burgundy {
+            background: $burgundy;
+          }
+
+          &.ink {
+            background: $ink;
+          }
+
+          &.rose {
+            background: $rose;
+            color: $ink;
+          }
+
+          &.sand {
+            background: $sand-light;
+            color: $burgundy;
+          }
+        }
+
+        .name {
+          margin-bottom: 6px;
+          color: $ink;
+          font-weight: 700;
+          font-size: 17px;
+        }
+
+        .desc {
+          color: $text-muted;
+          font-size: 14px;
+          line-height: 1.55;
+
+          a {
+            color: $burgundy;
+            text-underline-offset: 2px;
+
+            &:hover {
+              text-decoration-thickness: 2px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// ==========================================================
+// Experience
+// ==========================================================
+.experience {
+  padding: 90px 0;
+  background: $sand;
+
+  .container {
+    .title {
+      margin-bottom: 44px;
+      color: $burgundy;
+      @include display(fluid(60px, 96px));
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+
+      .job {
+        display: flex;
+        gap: 32px;
+        padding: 30px 34px;
+        background: $cream;
+        border-radius: 18px;
+
+        @include mobile {
+          flex-direction: column;
+          gap: 14px;
+          padding: 24px 22px;
+        }
+
+        .when {
+          flex: 0 0 220px;
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+
+          @include mobile {
+            flex-basis: auto;
+          }
+
+          time {
+            color: $burgundy;
+            font-weight: 700;
+            @include eyebrow(13px, 0.14em);
+          }
+
+          span {
+            color: $text-muted;
+            font-size: 14px;
+          }
+        }
+
+        .role {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+
+          h3 {
+            color: $ink;
+            font-weight: 700;
+            font-size: 21px;
+          }
+
+          p {
+            color: $text;
+            font-size: 15px;
+            line-height: 1.65;
+          }
+
+          .company {
+            color: $burgundy;
+            font-family: $font-serif;
+            font-style: italic;
+            font-size: 17px;
+            line-height: normal;
+          }
+        }
+      }
+    }
+  }
+}
+
+// ==========================================================
+// Education
+// ==========================================================
+.education {
+  padding: 90px 0;
+  background: $cream;
+
+  .container {
+    .title {
+      margin-bottom: 40px;
+      color: $burgundy;
+      text-align: center;
+      @include display(fluid(64px, 120px));
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+
+      @include tablet {
+        grid-template-columns: 1fr;
+      }
+
+      .degree {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 36px;
+        background: $burgundy;
+        border: 1px solid rgba($cream, 0.25);
+        border-radius: 6px;
+        color: $cream;
+
+        @include mobile {
+          padding: 26px;
+        }
+
+        .years {
+          color: rgba($cream, 0.8);
+          @include eyebrow(12px, 0.24em);
+        }
+
+        .name {
+          font-family: $font-serif;
+          font-style: italic;
+          font-weight: 500;
+          font-size: 34px;
+          line-height: 1.15;
+
+          @include mobile {
+            font-size: 28px;
+          }
+        }
+
+        .school {
+          color: rgba($cream, 0.88);
+          font-size: 15px;
+          line-height: 1.6;
+        }
+
+        .note {
+          color: rgba($cream, 0.75);
+          font-size: 13px;
+          line-height: 1.6;
+        }
+
+        &.dark {
+          background: $ink;
+        }
+      }
+    }
+  }
+}
+
+// ==========================================================
+// Contact
+// ==========================================================
+.contact {
+  padding: 80px 0 56px;
+  background: $burgundy-deep;
+  color: $cream;
+
+  .container {
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 40px;
+      margin-bottom: 56px;
+
+      @include tablet {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .heading {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+
+        .script {
+          font-family: $font-script;
+          font-size: fluid(44px, 60px);
+          line-height: 1;
+        }
+
+        .title {
+          @include display(fluid(68px, 110px));
+        }
+      }
+
+      .links {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 14px;
+
+        @include tablet {
+          align-items: flex-start;
+        }
+
+        a {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          font-size: 17px;
+          text-decoration: none;
+
+          @include tablet {
+            flex-direction: row-reverse;
+          }
+          @include mobile {
+            font-size: 15px;
+          }
+
+          img {
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+          }
+
+          &:hover {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+
+            img {
+              transform: rotate(-8deg) scale(1.08);
+            }
+          }
+        }
+      }
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid rgba($cream, 0.25);
+      color: rgba($cream, 0.8);
+      @include eyebrow(12px, 0.18em);
+
+      @include mobile {
+        flex-direction: column;
+      }
+    }
+  }
+}
