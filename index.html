@@ -8,11 +8,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Mrs+Saint+Delafield&family=Playfair+Display:ital,wght@1,400;1,500;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
     <link rel="stylesheet" href="assets/main.css">
 </head>
 <body>
 
-    <!-- Hero -->
     <header class="hero" id="top">
         <nav class="nav">
             <a class="logo" href="#top">YS.</a>
@@ -25,14 +25,14 @@
         </nav>
 
         <div class="stage">
-            <h1 class="headline" aria-label="Portfolio of Yunika Shrestha">Portfolio</h1>
-            <figure class="photo">
+            <h1 class="headline" data-aos="fade-down" data-aos-duration="1000" aria-label="Portfolio of Yunika Shrestha">Portfolio</h1>
+            <figure class="photo" data-aos="fade-down" data-aos-duration="1000" data-aos-delay="300">
                 <img src="assets/me.webp" alt="Portrait of Yunika Shrestha" width="892" height="1133">
             </figure>
-            <p class="name first">Yunika</p>
-            <p class="name last">Shrestha</p>
-            <p class="role">Frontend<br>UI<br><strong>Engineer</strong></p>
-            <div class="tagline">
+            <p class="name first" data-aos="from-left" data-aos-delay="600">Yunika</p>
+            <p class="name last" data-aos="from-right" data-aos-delay="600">Shrestha</p>
+            <p class="role" data-aos="from-left" data-aos-delay="750">Frontend<br>UI<br><strong>Engineer</strong></p>
+            <div class="tagline" data-aos="from-right" data-aos-delay="750">
                 <p>Turning Figma designs into fast, responsive and beautifully animated websites.</p>
                 <span>Kathmandu, Nepal</span>
             </div>
@@ -61,35 +61,35 @@
                 <div class="columns">
                     <div class="group">
                         <h3 class="heading">Frontend</h3>
-                        <ul class="list">
-                            <li>HTML5 · CSS3 · SCSS</li>
-                            <li>JavaScript (ES6+)</li>
-                            <li>React.js</li>
-                            <li>Laravel Livewire</li>
-                            <li>Tailwind · Bootstrap</li>
-                            <li>Responsive &amp; cross-browser</li>
+                        <ul class="list" id="skills-frontend">
+                            <li data-aos="fade-down" data-aos-anchor="#skills-frontend">HTML5 · CSS3 · SCSS</li>
+                            <li data-aos="fade-down" data-aos-anchor="#skills-frontend">JavaScript (ES6+)</li>
+                            <li data-aos="fade-down" data-aos-anchor="#skills-frontend">React.js</li>
+                            <li data-aos="fade-down" data-aos-anchor="#skills-frontend">Laravel Livewire</li>
+                            <li data-aos="fade-down" data-aos-anchor="#skills-frontend">Tailwind · Bootstrap</li>
+                            <li data-aos="fade-down" data-aos-anchor="#skills-frontend">Responsive &amp; cross-browser</li>
                         </ul>
                     </div>
                     <div class="group">
                         <h3 class="heading">Motion &amp; Design</h3>
-                        <ul class="list">
-                            <li>GSAP · ScrollTrigger</li>
-                            <li>Swiper.js · Lenis</li>
-                            <li>Micro-interactions</li>
-                            <li>Figma</li>
-                            <li>UI/UX layouts</li>
-                            <li>Design-to-code</li>
+                        <ul class="list" id="skills-motion">
+                            <li data-aos="fade-down" data-aos-anchor="#skills-motion">GSAP · ScrollTrigger</li>
+                            <li data-aos="fade-down" data-aos-anchor="#skills-motion">Swiper.js · Lenis</li>
+                            <li data-aos="fade-down" data-aos-anchor="#skills-motion">Micro-interactions</li>
+                            <li data-aos="fade-down" data-aos-anchor="#skills-motion">Figma</li>
+                            <li data-aos="fade-down" data-aos-anchor="#skills-motion">UI/UX layouts</li>
+                            <li data-aos="fade-down" data-aos-anchor="#skills-motion">Design-to-code</li>
                         </ul>
                     </div>
                     <div class="group">
                         <h3 class="heading">Backend &amp; Data</h3>
-                        <ul class="list">
-                            <li>Laravel · Blade</li>
-                            <li>Django</li>
-                            <li>PostgreSQL · MySQL</li>
-                            <li>REST APIs</li>
-                            <li>Vite</li>
-                            <li>Git · GitHub</li>
+                        <ul class="list" id="skills-backend">
+                            <li data-aos="fade-down" data-aos-anchor="#skills-backend">Laravel · Blade</li>
+                            <li data-aos="fade-down" data-aos-anchor="#skills-backend">Django</li>
+                            <li data-aos="fade-down" data-aos-anchor="#skills-backend">PostgreSQL · MySQL</li>
+                            <li data-aos="fade-down" data-aos-anchor="#skills-backend">REST APIs</li>
+                            <li data-aos="fade-down" data-aos-anchor="#skills-backend">Vite</li>
+                            <li data-aos="fade-down" data-aos-anchor="#skills-backend">Git · GitHub</li>
                         </ul>
                     </div>
                 </div>
@@ -161,7 +161,7 @@
             <div class="container">
                 <h2 class="title">Experience</h2>
                 <div class="list">
-                    <article class="job">
+                    <article class="job" data-aos="slide-side">
                         <div class="when">
                             <time>Mar 2024 – Now</time>
                             <span>Kathmandu</span>
@@ -172,7 +172,7 @@
                             <p>Build and maintain production sites for Islington College, Fishtail Mountain College, GTeams and ING College Skill Academy. Turn Figma layouts into responsive pages with SCSS, JavaScript and Livewire, craft GSAP scroll effects and micro-interactions, and keep multiple sites consistent with shared Blade components and styles.</p>
                         </div>
                     </article>
-                    <article class="job">
+                    <article class="job" data-aos="slide-side">
                         <div class="when">
                             <time>Nov 2022 – Feb 2023</time>
                             <span>Kathmandu</span>
@@ -183,7 +183,7 @@
                             <p>Built a web application with form handling, validation and database integration using ASP.NET, C# and SQL Server, and took part in team planning.</p>
                         </div>
                     </article>
-                    <article class="job">
+                    <article class="job" data-aos="slide-side">
                         <div class="when">
                             <time>2021 – 2023</time>
                             <span>Kathmandu</span>
@@ -241,5 +241,14 @@
         </div>
     </footer>
 
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true,
+            duration: 1100,
+            easing: 'ease-out-cubic',
+            disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        });
+    </script>
 </body>
 </html>
