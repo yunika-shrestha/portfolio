@@ -104,6 +104,7 @@ a {
   overflow: hidden;
 
   .nav {
+    position: relative;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -112,6 +113,7 @@ a {
     padding: 28px $gutter;
     color: $burgundy;
     font-weight: 600;
+    z-index: 5;
     @include eyebrow(13px, 0.18em);
 
     @media screen and (max-width: 640px) {
