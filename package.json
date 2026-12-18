@@ -2,7 +2,7 @@
   "name": "portfolio",
   "private": true,
   "scripts": {
-    "build": "sass assets/main.scss assets/main.css --no-source-map --style=compressed",
+    "build": "sass assets/main.scss assets/main.css --no-source-map --style=compressed && rm -rf public && mkdir public && cp -r index.html assets public/",
     "watch": "sass --watch assets/main.scss assets/main.css"
   },
   "devDependencies": {
